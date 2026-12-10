@@ -183,12 +183,11 @@ NON_PROD_LAB_CONFIGS = {
         description="""
         The SEG dev cluster
         """,
-        deployment_url="http://eks-cluster-seg-319535a0c9a90a79.elb.us-west-2.amazonaws.com",
+        deployment_url="http://eks-cluster-seg-a34d1e776b555ea5.elb.us-west-2.amazonaws.com",
         accessibility="private",
         allowed_profiles=[
             "m6a.large",
-            "m6a.large-ecr",
-            "m6a.large-ghcr",
+            "m6a.large-seg",
             "sudo",
         ],
         default_profiles=["m6a.large"],
