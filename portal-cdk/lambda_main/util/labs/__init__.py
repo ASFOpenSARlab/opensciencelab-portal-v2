@@ -164,38 +164,6 @@ PROD_LAB_CONFIGS = {
         default_profiles=["SAR 1", "SAR 2", "SAR 3", "Debug Server Profile"],
         allows_tokens=True,
     ),
-    "geos": BaseLabConfig(
-        short_lab_name="geos",
-        friendly_name="GEOS 631/636/657",
-        description="""
-        <p>
-            <ul>
-                <li><b>GEOS 631</b> - Foundations of Geophysics</li>
-                <li><b>GEOS 636</b> - Programming and Automation for Geosciences</li>
-                <li><b>GEOS 657</b> - Microwave Remote Sensing</li>
-            </ul>
-        <hr>
-        <p>
-            Basic concepts of computer programming and effective task automation for computers,
-            with an emphasis on tools and problems common to the geosciences and other physical sciences.
-            Use of Python, Jupyter Notebooks, shell scripting and command line tools,
-            making scientific figures, maps and visualizations. Provided asynchronously remotely.
-        </p>
-        """,
-        deployment_url="http://eks-cluster-geos-4543fa7969d125e0.elb.us-west-2.amazonaws.com",
-        accessibility="private",
-        allowed_profiles=[
-            "GEOS 631",
-            "GEOS 631 - Debug",
-            "GEOS 636",
-            "GEOS 636 - Debug",
-            "GEOS 657",
-            "GEOS 657 - Debug",
-            "sudo",
-        ],
-        default_profiles=["GEOS 631", "GEOS 636"],
-        allows_tokens=True,
-    ),
 }
 
 NON_PROD_LAB_CONFIGS = {
