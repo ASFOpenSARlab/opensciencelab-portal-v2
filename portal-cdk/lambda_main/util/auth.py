@@ -47,8 +47,8 @@ USER_PROFILES = {}
 
 
 def encrypt_data(data: dict | str) -> str:
-    print("LOOK HERE")
-    print(f"SSO_TOKEN_SECRET_NAME: {SSO_TOKEN_SECRET_NAME}")
+    if not SSO_TOKEN_SECRET_NAME:
+        raise BadSsoToken("SSO_TOKEN_SECRET_NAME is not set")
     sso_token = parameters.get_secret(SSO_TOKEN_SECRET_NAME)
     try:
         return encryptedjwt.encrypt(data, sso_token=sso_token)
