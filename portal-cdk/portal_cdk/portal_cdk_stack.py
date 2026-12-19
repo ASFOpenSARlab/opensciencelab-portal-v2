@@ -613,7 +613,7 @@ class PortalCdkStack(Stack):
         print("LOOK HERE")
         print(sso_token_secret)
         print(sso_token_secret.secret_name)
-        print(sso_token_secret.id)
+        print(sso_token_secret.node.id)
 
         lambda_dynamo.lambda_function.add_environment("STACK_REGION", self.region)
 
