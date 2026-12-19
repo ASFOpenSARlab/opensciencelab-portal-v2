@@ -30,6 +30,7 @@ class TestHubPages:
     ):
         monkeypatch.setenv("SES_EMAIL", f"testing@{EMAIL_DOMAIN}")
         monkeypatch.setenv("SES_DOMAIN", EMAIL_DOMAIN)
+        # monkeypatch.setattr("portal.hub.auth.SSO_TOKEN_SECRET_NAME", "IAMSET")
         user = helpers.FakeUser()
         monkeypatch.setattr("portal.hub.User", lambda *args, **kwargs: user)
         monkeypatch.setattr("portal.hub.send_email._sesv2", self.ses_v2)

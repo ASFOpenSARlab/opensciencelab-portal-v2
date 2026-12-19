@@ -653,11 +653,11 @@ class PortalCdkStack(Stack):
             "COGNITO_DOMAIN_ID", user_pool_domain.domain_name
         )
 
+        # Grant lambda permssion to read secret manager
+        sso_token_secret.grant_read(lambda_dynamo.lambda_function)
         lambda_dynamo.lambda_function.add_environment(
             "SSO_TOKEN_SECRET_NAME", sso_token_secret.secret_name
         )
-        # Grant lambda permssion to read secret manager
-        sso_token_secret.grant_read(lambda_dynamo.lambda_function)
 
         lambda_dynamo.lambda_function.add_environment(
             "RECAPTCHA_SECRET_KEY", str(os.getenv("RECAPTCHA_SECRET_KEY"))
