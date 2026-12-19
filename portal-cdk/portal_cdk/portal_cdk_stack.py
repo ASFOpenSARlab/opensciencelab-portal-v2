@@ -603,13 +603,17 @@ class PortalCdkStack(Stack):
         ### Secrets Manager
         sso_token_secret = secretsmanager.Secret(
             self,
-            # The console removes non-alpha stuff, so this'll be 'SSOTokenCs<RANDOM-HASH>' or something:
+            # The console removes non-alpha stuff, so this'll be 'SSOToken<prefix><RANDOM-HASH>' or something:
             f"SSO-Token-{vars['deploy_prefix'].title()}",
             secret_string_value=SecretValue.unsafe_plain_text(
                 "Change me or you will always fail"
             ),
             description=f"({construct_id}) SSO Token required to communicate with Labs",
         )
+        print("LOOK HERE")
+        print(sso_token_secret)
+        print(sso_token_secret.secret_name)
+        print(sso_token_secret.node.id)
 
         lambda_dynamo.lambda_function.add_environment("STACK_REGION", self.region)
 
@@ -649,11 +653,11 @@ class PortalCdkStack(Stack):
             "COGNITO_DOMAIN_ID", user_pool_domain.domain_name
         )
 
+        # Grant lambda permssion to read secret manager
+        sso_token_secret.grant_read(lambda_dynamo.lambda_function)
         lambda_dynamo.lambda_function.add_environment(
             "SSO_TOKEN_SECRET_NAME", sso_token_secret.secret_name
         )
-        # Grant lambda permssion to read secret manager
-        sso_token_secret.grant_read(lambda_dynamo.lambda_function)
 
         lambda_dynamo.lambda_function.add_environment(
             "RECAPTCHA_SECRET_KEY", str(os.getenv("RECAPTCHA_SECRET_KEY"))
