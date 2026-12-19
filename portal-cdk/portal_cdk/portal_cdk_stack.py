@@ -603,13 +603,17 @@ class PortalCdkStack(Stack):
         ### Secrets Manager
         sso_token_secret = secretsmanager.Secret(
             self,
-            # The console removes non-alpha stuff, so this'll be 'SSOTokenCs<RANDOM-HASH>' or something:
+            # The console removes non-alpha stuff, so this'll be 'SSOToken<prefix><RANDOM-HASH>' or something:
             f"SSO-Token-{vars['deploy_prefix'].title()}",
             secret_string_value=SecretValue.unsafe_plain_text(
                 "Change me or you will always fail"
             ),
             description=f"({construct_id}) SSO Token required to communicate with Labs",
         )
+        print("LOOK HERE")
+        print(sso_token_secret)
+        print(sso_token_secret.secret_name)
+        print(sso_token_secret.id)
 
         lambda_dynamo.lambda_function.add_environment("STACK_REGION", self.region)
 
