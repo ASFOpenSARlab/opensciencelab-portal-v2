@@ -64,7 +64,7 @@ def fake_get_secret(monkeypatch):
     # Override signing key
     monkeypatch.setattr(
         "aws_lambda_powertools.utilities.parameters.get_secret",
-        lambda a: "er9LnqEOiH+JLBsFCy0kVeba6ZSlG903cliU7VYKnM8=",
+        lambda a: "eb8s_MofeJSLfu31grYUINYKK1Ar0sINTPMpT2S_lS8=",
     )
 
 
