@@ -86,7 +86,12 @@ class TestPortalAuth:
         assert ret["body"].find("Could not complete token exchange") != -1
 
     def test_auth_good_code(
-        self, lambda_context, monkeypatch, helpers, mocked_requests_post
+        self,
+        lambda_context,
+        monkeypatch,
+        helpers,
+        mocked_requests_post,
+        fake_get_secret,
     ):
         # Create FakeUser instance to be monkeypatched in and inspected after modified
         user = helpers.FakeUser()
@@ -94,10 +99,6 @@ class TestPortalAuth:
 
         monkeypatch.setattr("requests.post", mocked_requests_post)
         monkeypatch.setattr("util.auth.validate_jwt", helpers.validate_jwt)
-        monkeypatch.setattr(
-            "aws_lambda_powertools.utilities.parameters.get_secret",
-            lambda a: "er9LnqEOiH+JLBsFCy0kVeba6ZSlG903cliU7VYKnM8=",
-        )
 
         event = helpers.get_event(
             path="/auth",
