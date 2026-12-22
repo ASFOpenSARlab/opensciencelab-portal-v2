@@ -15,7 +15,13 @@
       `;
 
       const message = document.createElement("p");
-      message.textContent = "⚠️ This website uses cookies to ensure you get the best experience on our website. <a href='https://cookiesandyou.com/'>Learn more</a>";
+      const learnMoreLink = document.createElement('a');
+
+      learnMoreLink.href = "https://cookiesandyou.com/";
+      learnMoreLink.textContent = 'Learn more';
+      learnMoreLink.target = '_blank'; // Optional: opens link in a new tab
+
+      message.append("⚠️ This website uses cookies to ensure you get the best experience on our website. ", learnMoreLink);
       message.style.margin = "0 0 12px";
 
       const button = document.createElement("button");
